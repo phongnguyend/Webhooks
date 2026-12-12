@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- GHSA-jhxf-6qff-p2jg: override the vulnerable transitive version.
+         Remove once upstream dependencies require 11.0.1 or newer.
+         Keep assets transitive so the API receives the patched runtime assembly. -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
+  </ItemGroup>
+
+</Project>

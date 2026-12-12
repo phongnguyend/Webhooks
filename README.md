@@ -14,7 +14,7 @@ An ASP.NET Core and React application for managing tenant-specific webhook route
 
 ## Local setup
 
-Requirements: .NET 10, Node.js, and SQL Server LocalDB (or another local SQL Server instance).
+Requirements: .NET 11 SDK (use the latest servicing release), Node.js 24, and SQL Server LocalDB (or another local SQL Server instance).
 
 The development database connection is in `backend/WebhookRouter/appsettings.Development.json`. Override it with `ConnectionStrings__DefaultConnection` if LocalDB is not available.
 
@@ -134,6 +134,12 @@ Filters combine before pagination. Unknown categories or event types return HTTP
 Account/password and route audit records are transactional with their changes, including route creation after database-generated IDs are assigned. Login audit records are persisted before response headers; persistence failure prevents token delivery. Database availability is therefore required for login. Attempts on already locked accounts are login failures, not new lockout transitions. Ordinary API calls, existing sessions, Microsoft account linking, and provider-side cancellations/failures that never reach the API are not login events.
 
 Normal startup applies the `AddActivityLogs` migration. Rolling it back drops the audit table and its records. Earlier events cannot be backfilled. There is no automatic retention purge; database administrators should define retention, access controls, backups, and tamper protection. This table alone is not an immutable compliance archive.
+
+## Dependency patches
+
+`backend/WebhookRouter.Patches` centralizes temporary NuGet overrides for vulnerable transitive dependencies. The API references this project so patched versions flow into restore and publish. Keep the advisory and removal condition beside each reference; remove an override once upstream dependencies require a fixed version. Frontend transitive fixes are recorded separately in `frontend/package-lock.json`.
+
+Use the latest .NET 11 servicing SDK/runtime on development and deployment hosts. Package updates do not update the machine's shared .NET runtime.
 
 ## Production configuration
 

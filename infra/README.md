@@ -1,6 +1,6 @@
 # Azure infrastructure
 
-`main.bicep` deploys into an existing resource group. Each deployment creates a Linux App Service plan and .NET 10 API, a Static Web App, an Azure SQL server/database, and a Standard Service Bus namespace. Optional topic and queue names can be supplied in the parameter files.
+`main.bicep` deploys into an existing resource group. Each deployment creates a Linux App Service plan and .NET 11 API, a Static Web App, an Azure SQL server/database, and a Standard Service Bus namespace. Optional topic and queue names can be supplied in the parameter files.
 
 Defaults: B1 App Service, Free Static Web Apps, Basic SQL, Standard Service Bus. These resources incur Azure charges. Regions and SKUs are configurable; Static Web Apps uses a separate supported region. Resource names include environment and a deterministic suffix.
 
@@ -77,7 +77,7 @@ The API issues its own JWTs. The application release workflow validates the sele
 
 ## CI
 
-The two workflows under `.github/workflows` run independently on relevant pushes, pull requests, or manual dispatch. Frontend uses Node 24, `npm ci`, and the Vite build. Backend uses .NET 10, restores the renamed solution, and builds Release. Neither needs Azure credentials or a database, and neither deploys resources.
+The two workflows under `.github/workflows` run independently on relevant pushes, pull requests, or manual dispatch. Frontend uses Node 24, `npm ci`, and the Vite build. Backend uses .NET 11, restores the renamed solution, and builds Release. Neither needs Azure credentials or a database, and neither deploys resources.
 
 ## Manual application release
 

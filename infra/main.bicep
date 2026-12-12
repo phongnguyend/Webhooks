@@ -85,7 +85,7 @@ resource api 'Microsoft.Web/sites@2024-11-01' = {
     httpsOnly: true
     clientAffinityEnabled: false
     siteConfig: {
-      linuxFxVersion: 'DOTNETCORE|10.0'
+      linuxFxVersion: 'DOTNETCORE|11.0'
       alwaysOn: true
       ftpsState: 'Disabled'
       minTlsVersion: '1.2'
